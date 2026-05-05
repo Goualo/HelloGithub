@@ -43,19 +43,15 @@ def add_account_db(name, email, balance):
             )
 
 def update_account_db(account_id, name, email, balance):
-    """Met à jour un compte existant."""
+    """Met à jour un compte."""
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "UPDATE accounts SET name = %s, email = %s, balance = %s WHERE id = %s",
-                (name, email, balance or 0, account_id)
+                "UPDATE accounts SET email = %s, balance = %s WHERE id = %s",
+                (email, balance or 0, account_id)
             )
-
 def delete_account_db(account_id):
     """Supprime un compte de la base de données."""
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.execute(
-    "UPDATE accounts SET email = %s, balance = %s WHERE id = %s",
-    (email, balance or 0, account_id)
-)
+            cur.execute("DELETE FROM accounts WHERE id = %s", (account_id,))
