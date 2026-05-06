@@ -7,7 +7,7 @@ if __name__ == "__main__":
 
     print(bonjour("GitHub"))
 
-    print("Merci pour votre visiste")
+    print("Merci pour votre visite")
 
     print("Aurevoir")
 
